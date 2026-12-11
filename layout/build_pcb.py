@@ -21,18 +21,21 @@ PARTS, NETS = g["PARTS"], g["NETS"]
 
 # ------------------------------------------------------------------ anchors: (x, y, rotation)
 ANCHOR = {
-    "J1": (6, 15, 90), "F2": (21, 9, 0), "D4": (17, 19, 0), "TVS1": (26, 19, 0),
-    "J2": (6, 31, 90), "J3": (6, 48, 90), "F1": (16, 42, 90), "Q3": (16, 52, 90),
+    # field terminals: wire entry (footprint +y) faces the nearest edge -> left edge 270, bottom edge 0
+    "J1": (6, 15, 270), "F2": (21, 9, 0), "D4": (17, 19, 0), "TVS1": (26, 19, 0),
+    "J2": (6, 31, 270), "J3": (6, 48, 270), "F1": (16, 42, 90), "Q3": (16, 52, 90),
     "L2": (27, 50, 0),
     "U2": (43, 44, 0), "L1": (52, 53, 0), "D1": (43, 53, 90),
     "C9": (59, 49, 90), "C10": (59, 56, 90), "U3": (68, 42, 0),
-    "J4": (72, 4.5, 0), "J12": (90, 4, 90),
+    "J4": (72, 4.2, 180), "J12": (90, 4, 90),      # USB-C mouth (footprint +y) faces the top edge
     "U1": (94, 42, 270),
     "BT2": (46, 13, 0), "U8": (68, 27, 0), "J11": (76, 16, 90),
-    "U9": (78, 70, 0), "Q1": (12, 64, 0), "Q2": (48, 66, 0),
-    "Q4": (54, 71, 0), "Q6": (69, 71, 0),
-    "BZ1": (35, 63, 0), "J5": (13, 79, 0), "J6": (28, 79, 0), "J7": (43, 80, 0),
-    "J8": (56, 80, 0), "J9": (68, 80, 0), "J10": (86, 78, 0),
+    "BZ1": (21, 29.2, 0), "Q2": (31, 33, 0),        # buzzer moved up to free the bottom connector strip
+    "U9": (78.5, 64.5, 0), "Q1": (12, 64, 0),
+    "Q4": (52, 64, 0), "Q6": (65, 64, 0),
+    # bottom edge: J6 mouth (footprint -x) faces the edge at 90; J7-J9 housings 3 mm apart
+    "J5": (13, 79, 0), "J6": (25.5, 77.6, 90), "J7": (39.7, 80, 0),
+    "J8": (53.85, 80, 0), "J9": (66.75, 80, 0), "J10": (86, 78, 0),
     "SW1": (79, 31, 90), "SW2": (79, 38, 90), "SW3": (79, 46, 90), "SW4": (79, 53, 90),
     "H1": (3.5, 3.5, 0), "H2": (106.5, 3.5, 0), "H3": (3.5, 81.5, 0), "H4": (106.5, 81.5, 0),
 }
@@ -45,7 +48,7 @@ SAT = {
     "J4": ("below", ["U10", "R24", "R25", "D8"]),
     "U1": ("left", ["C2", "C3", "R11", "C4", "R12", "R22", "R23", "C18", "R26", "R27"]),
     "U8": ("left", ["R28", "C17"]),
-    "U9": ("left", ["C14", "C5", "R17"]),
+    "U9": ("above", ["C14", "C5", "R17"]),
     "Q1": ("above", ["R13", "R31", "D6", "D11", "R38"]),
     "Q2": ("above", ["R16", "R18", "D7"]),
     "Q4": ("above", ["Q5", "R32", "R33", "R34"]),
@@ -58,10 +61,12 @@ SAT = {
     "SW4": ("below", ["D9", "R14", "D10", "R15"]),
 }
 
+GRIP = 3.5   # mm kept clear above the J7-J9 courtyards so the plugs can be gripped
+
 # ------------------------------------------------------------------ net classes (mm)
 CLASSES = [
     # name, track, clearance, via dia, via drill, patterns
-    ("Power", 1.2, 0.25, 0.8, 0.4, ["PV_*", "BAT_*", "VIN_FILT", "BUCK_SW", "5V", "VBUS", "K1_COIL_LO"]),
+    ("Power", 1.2, 0.2, 0.8, 0.4, ["PV_*", "BAT_*", "VIN_FILT", "BUCK_SW", "5V", "VBUS", "K1_COIL_LO"]),
     ("Rail3V3", 0.6, 0.2, 0.6, 0.3, ["3V3", "3V3_SW", "5V_SW"]),
     ("GND", 0.6, 0.2, 0.6, 0.3, ["GND"]),
 ]
@@ -82,6 +87,10 @@ def load_fp(spec):
     fp = pcbnew.FootprintLoad(os.path.join(LIB, lib + ".pretty"), name)
     if fp is None:
         raise SystemExit(f"footprint not found: {spec}")
+    if name == "ESP32-S3-WROOM-1":   # library EP vias are 0.2 mm drill (< 0.3 mm fab minimum); route_pcb.py adds 0.3 mm vias
+        for pad in list(fp.Pads()):
+            if pad.GetAttribute() == pcbnew.PAD_ATTRIB_PTH and pad.GetDrillSize().x < pcbnew.FromMM(0.3):
+                fp.Remove(pad)
     return fp
 
 
@@ -154,8 +163,9 @@ def place():
     for ref, (x, y, r) in ANCHOR.items():
         place_center(fps[ref], x, y, r)
 
-    gap = 0.8
     for anc, (side, refs) in SAT.items():
+        gap = 0.8
+        off = GRIP if anc in ("J7", "J8", "J9") else (1.6 if anc == "U1" else gap)   # grip room for XH plugs; routing channel at U1
         ab = bbox(fps[anc])
         ax0, ay0 = pcbnew.ToMM(ab.GetLeft()) - OX, pcbnew.ToMM(ab.GetTop()) - OY
         ax1, ay1 = pcbnew.ToMM(ab.GetRight()) - OX, pcbnew.ToMM(ab.GetBottom()) - OY
@@ -167,13 +177,13 @@ def place():
             w, h = size(fp)
             if side == "above":
                 cur = ax0 if cur is None else cur
-                place_center(fp, cur + w / 2, ay0 - gap - h / 2, 0); cur += w + gap
+                place_center(fp, cur + w / 2, ay0 - off - h / 2, 0); cur += w + gap
             elif side == "below":
                 cur = ax0 if cur is None else cur
                 place_center(fp, cur + w / 2, ay1 + gap + h / 2, 0); cur += w + gap
             elif side == "left":
                 cur = ay0 if cur is None else cur
-                place_center(fp, ax0 - gap - w / 2, cur + h / 2, 90); cur += h + gap
+                place_center(fp, ax0 - off - w / 2, cur + h / 2, 90); cur += h + gap
             else:
                 cur = ay0 if cur is None else cur
                 place_center(fp, ax1 + gap + w / 2, cur + h / 2, 90); cur += h + gap
@@ -185,7 +195,13 @@ def place():
                 pcbnew.ToMM(bb.GetRight()) - OX + pad, pcbnew.ToMM(bb.GetBottom()) - OY + pad)
     def hit(A, B):
         return A[0] < B[2] and B[0] < A[2] and A[1] < B[3] and B[1] < A[3]
-    fixed = [box(fps[r]) for r in ANCHOR]
+    def grip_zones():   # clear band above and beside each XH plug
+        out = []
+        for r in ("J7", "J8", "J9"):
+            x0, y0, x1, y1 = box(fps[r], 0)
+            out.append((x0 - 1.0, y0 - GRIP + 0.5, x1 + 1.0, y0))
+        return out
+    fixed = [box(fps[r]) for r in ANCHOR] + grip_zones()
     import math
     for anc, (side, refs) in SAT.items():
         for ref in refs:
@@ -245,6 +261,9 @@ def place():
             A, B = boxes[a], boxes[b]
             if A[0] < B[2] - 0.2 and B[0] < A[2] - 0.2 and A[1] < B[3] - 0.2 and B[1] < A[3] - 0.2:
                 over.append(f"{a}/{b}")
+    grip = [f"{r}@grip" for r, B in boxes.items() if r not in ("J7", "J8", "J9")
+            for Z in grip_zones() if B[0] < Z[2] and Z[0] < B[2] and B[1] < Z[3] and Z[1] < B[3]]
+    over += grip
     outside = [r for r, (x0, y0, x1, y1) in boxes.items()
                if r != "U1" and (x0 < -0.1 or y0 < -0.1 or x1 > W + 0.1 or y1 > H + 0.1)]
 
