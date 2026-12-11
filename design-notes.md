@@ -53,3 +53,7 @@ LCSC numbers marked "compressor BOM" were copied from the existing compressor-co
 ## Bench test
 
 wokwi/ holds a Wokwi project (diagram.json, sketch.ino, libraries.txt) and WIRING.md, a breadboard version of the low-voltage connections on an ESP32-S3-DevKitC-1.
+
+## Layout status (2026-12-11)
+
+The PCB is placed and routed in KiCad 7.0.11 (110 mm x 85 mm, two layers). KiCad DRC: 0 errors, 0 unconnected items; warnings are footprint-library references, silkscreen overlaps and silkscreen past the edge at U1 and J4. Fab files are in `release/`; see `layout-plan.md` (Rev A1 section) and `release/README-s2.md`. Current-rating correction: F1 is a 2 A PTC and the panel gives about 1.2 A, so the Power net class is 1.2 mm rather than the 2.5 mm/5 A in the earlier plan. Footprint substitutes for L1, SW1–SW4, U9 and J6 still need checking against the real parts.

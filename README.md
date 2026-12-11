@@ -4,7 +4,11 @@ This repository holds the control board of a solar-powered water pumping station
 
 ## Status
 
-Rev A0 is placed but not routed. The schematic is held as Python in `s2_control_board.py`, because KiCad could not be installed where the design was made. Running the script writes the KiCad netlist, the bill of materials, the list of off-board parts and an electrical rules check. The current check reports 109 parts, 61 nets, 314 pins, 0 errors and 0 warnings. That check does not replace a KiCad ERC on a drawn schematic.
+Rev A0 is placed, fully routed and exported for fabrication. KiCad 7.0.11 reports 0 DRC errors and 0 unconnected items on the routed board. The 155 remaining DRC entries are warnings: 109 footprints carry no library nickname because a script loaded them, 42 silkscreen items overlap each other or copper, and 4 silkscreen lines run past the board edge at U1 and J4. The board carries 1499 track and via items on two layers, with a GND pour on B.Cu.
+
+The schematic is held as Python in `s2_control_board.py`. Running it writes the KiCad netlist, the bill of materials, the list of off-board parts and an electrical rules check, which reports 109 parts, 61 nets, 314 pins, 0 errors and 0 warnings. That check does not replace a KiCad ERC on a drawn schematic.
+
+Routing was done by a grid A* router written for this board (`layout/route_pcb.py` with `layout/astar.c`), not by a general-purpose autorouter. The board has not been built or tested in hardware.
 
 ## Rebuilding the outputs
 
@@ -12,7 +16,7 @@ Rev A0 is placed but not routed. The schematic is held as Python in `s2_control_
 python3 s2_control_board.py
 ```
 
-This regenerates `s2-control.net`, `s2-bom.csv`, `s2-offboard.csv` and `s2-erc.txt`. To start a layout, open Pcbnew and use File > Import > Netlist with `s2-control.net`. The placed board is `layout/s2-control.kicad_pcb`, and `layout/s2-control.dsn` exports it for an autorouter.
+This regenerates `s2-control.net`, `s2-bom.csv`, `s2-offboard.csv` and `s2-erc.txt`. To start a layout, open Pcbnew and use File > Import > Netlist with `s2-control.net`. The placed board is `layout/s2-control.kicad_pcb`. `layout/build_pcb.py place` rebuilds the placement, `layout/route_pcb.py` routes it, `layout/drc.py` runs the design rule check and `layout/export_release.py` writes the fabrication files to `release/`.
 
 ## Folder guide
 
@@ -26,9 +30,10 @@ This regenerates `s2-control.net`, `s2-bom.csv`, `s2-offboard.csv` and `s2-erc.t
 | `design-notes.md` | Design decisions and the reasoning behind each |
 | `icd-addendum.md` | Interface changes made for this board |
 | `layout-plan.md` | Placement plan |
-| `layout/` | Placed KiCad board, placement script, placement report and Specctra DSN |
+| `layout/` | Placement, routing, DRC and export scripts, with the placed and routed boards |
+| `release/` | Gerbers and drill files (zip), BOM with LCSC numbers, pick-and-place, top and bottom plots, DRC report, final KiCad board, `README-s2.md` |
 | `wokwi/` | Firmware simulation: sketch, wiring table and diagram |
 
 ## Open work
 
-The board still needs routing, a KiCad DRC, and a hand check of footprint pad numbering beyond the diodes, transistors and P-FET.
+Before ordering, the pads of the substituted footprints (L1, SW1 to SW4, U9, J6, J7 and J12) should be checked against the real parts, the wire-entry side of each screw terminal confirmed in a 3D view or on a 1:1 printout, and the pick-and-place rotations checked against JLCPCB's part orientations. The netlist places the 2 A PTC F1 in the battery path and F2 in the panel path, which differs from the earlier layout plan. The buck switch node runs about 20 mm of track, the 10 mm spacing between the current-transformer input and that node was not enforced, and the USB pair is not impedance-controlled.
