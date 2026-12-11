@@ -1,0 +1,5 @@
+S2 control board ERC  2026-11-10
+parts 109  nets 61  pins 314  no-connect 19  power-flagged nets 12
+errors 0  warnings 0
+
+No violations.

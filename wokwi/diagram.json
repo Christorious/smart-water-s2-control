@@ -1,0 +1,433 @@
+{
+ "version": 1,
+ "author": "S2 bench test",
+ "editor": "wokwi",
+ "parts": [
+  {
+   "type": "board-esp32-s3-devkitc-1",
+   "id": "esp",
+   "top": 0,
+   "left": 0,
+   "attrs": {}
+  },
+  {
+   "type": "wokwi-led",
+   "id": "ledG",
+   "top": -160,
+   "left": 260,
+   "attrs": {
+    "color": "green",
+    "label": "STATUS IO13"
+   }
+  },
+  {
+   "type": "wokwi-resistor",
+   "id": "rG",
+   "top": -100,
+   "left": 230,
+   "attrs": {
+    "value": "220"
+   }
+  },
+  {
+   "type": "wokwi-led",
+   "id": "ledR",
+   "top": -160,
+   "left": 310,
+   "attrs": {
+    "color": "red",
+    "label": "FAULT IO14"
+   }
+  },
+  {
+   "type": "wokwi-resistor",
+   "id": "rR",
+   "top": -100,
+   "left": 280,
+   "attrs": {
+    "value": "220"
+   }
+  },
+  {
+   "type": "wokwi-led",
+   "id": "ledS",
+   "top": -160,
+   "left": 360,
+   "attrs": {
+    "color": "blue",
+    "label": "SENS_EN IO5"
+   }
+  },
+  {
+   "type": "wokwi-resistor",
+   "id": "rS",
+   "top": -100,
+   "left": 330,
+   "attrs": {
+    "value": "220"
+   }
+  },
+  {
+   "type": "wokwi-led",
+   "id": "ledW",
+   "top": -160,
+   "left": 410,
+   "attrs": {
+    "color": "white",
+    "label": "WDT_KICK IO21"
+   }
+  },
+  {
+   "type": "wokwi-resistor",
+   "id": "rW",
+   "top": -100,
+   "left": 380,
+   "attrs": {
+    "value": "220"
+   }
+  },
+  {
+   "type": "wokwi-relay-module",
+   "id": "relay",
+   "top": 40,
+   "left": 300,
+   "attrs": {}
+  },
+  {
+   "type": "wokwi-buzzer",
+   "id": "bz",
+   "top": -60,
+   "left": 460,
+   "attrs": {}
+  },
+  {
+   "type": "wokwi-potentiometer",
+   "id": "potCT",
+   "top": -120,
+   "left": -260,
+   "attrs": {}
+  },
+  {
+   "type": "wokwi-potentiometer",
+   "id": "potVB",
+   "top": 20,
+   "left": -260,
+   "attrs": {}
+  },
+  {
+   "type": "wokwi-hc-sr04",
+   "id": "sonar",
+   "top": 160,
+   "left": -300,
+   "attrs": {}
+  },
+  {
+   "type": "board-ds18b20",
+   "id": "temp",
+   "top": 300,
+   "left": -180,
+   "attrs": {}
+  },
+  {
+   "type": "wokwi-resistor",
+   "id": "rDQ",
+   "top": 260,
+   "left": -100,
+   "attrs": {
+    "value": "4700"
+   }
+  },
+  {
+   "type": "wokwi-ds1307",
+   "id": "rtc",
+   "top": 220,
+   "left": 300,
+   "attrs": {}
+  },
+  {
+   "type": "wokwi-pushbutton",
+   "id": "flow",
+   "top": -260,
+   "left": -300,
+   "attrs": {
+    "color": "blue",
+    "label": "FLOW pulse"
+   }
+  },
+  {
+   "type": "wokwi-slide-switch",
+   "id": "swFull",
+   "top": 320,
+   "left": 160,
+   "attrs": {}
+  },
+  {
+   "type": "wokwi-slide-switch",
+   "id": "swLow",
+   "top": 320,
+   "left": 220,
+   "attrs": {}
+  }
+ ],
+ "connections": [
+  [
+   "esp:13",
+   "rG:1",
+   "green",
+   []
+  ],
+  [
+   "rG:2",
+   "ledG:A",
+   "green",
+   []
+  ],
+  [
+   "ledG:C",
+   "esp:GND.1",
+   "black",
+   []
+  ],
+  [
+   "esp:14",
+   "rR:1",
+   "green",
+   []
+  ],
+  [
+   "rR:2",
+   "ledR:A",
+   "green",
+   []
+  ],
+  [
+   "ledR:C",
+   "esp:GND.1",
+   "black",
+   []
+  ],
+  [
+   "esp:5",
+   "rS:1",
+   "green",
+   []
+  ],
+  [
+   "rS:2",
+   "ledS:A",
+   "green",
+   []
+  ],
+  [
+   "ledS:C",
+   "esp:GND.1",
+   "black",
+   []
+  ],
+  [
+   "esp:21",
+   "rW:1",
+   "green",
+   []
+  ],
+  [
+   "rW:2",
+   "ledW:A",
+   "green",
+   []
+  ],
+  [
+   "ledW:C",
+   "esp:GND.1",
+   "black",
+   []
+  ],
+  [
+   "esp:11",
+   "relay:IN",
+   "orange",
+   []
+  ],
+  [
+   "relay:VCC",
+   "esp:5V",
+   "red",
+   []
+  ],
+  [
+   "relay:GND",
+   "esp:GND.1",
+   "black",
+   []
+  ],
+  [
+   "esp:18",
+   "bz:2",
+   "purple",
+   []
+  ],
+  [
+   "bz:1",
+   "esp:GND.1",
+   "black",
+   []
+  ],
+  [
+   "potCT:SIG",
+   "esp:4",
+   "yellow",
+   []
+  ],
+  [
+   "potCT:VCC",
+   "esp:3V3.1",
+   "red",
+   []
+  ],
+  [
+   "potCT:GND",
+   "esp:GND.1",
+   "black",
+   []
+  ],
+  [
+   "potVB:SIG",
+   "esp:1",
+   "yellow",
+   []
+  ],
+  [
+   "potVB:VCC",
+   "esp:3V3.1",
+   "red",
+   []
+  ],
+  [
+   "potVB:GND",
+   "esp:GND.1",
+   "black",
+   []
+  ],
+  [
+   "sonar:TRIG",
+   "esp:2",
+   "blue",
+   []
+  ],
+  [
+   "sonar:ECHO",
+   "esp:3",
+   "cyan",
+   []
+  ],
+  [
+   "sonar:VCC",
+   "esp:5V",
+   "red",
+   []
+  ],
+  [
+   "sonar:GND",
+   "esp:GND.1",
+   "black",
+   []
+  ],
+  [
+   "temp:DQ",
+   "esp:10",
+   "yellow",
+   []
+  ],
+  [
+   "rDQ:1",
+   "temp:DQ",
+   "yellow",
+   []
+  ],
+  [
+   "rDQ:2",
+   "esp:3V3.1",
+   "red",
+   []
+  ],
+  [
+   "temp:VCC",
+   "esp:3V3.1",
+   "red",
+   []
+  ],
+  [
+   "temp:GND",
+   "esp:GND.1",
+   "black",
+   []
+  ],
+  [
+   "rtc:SDA",
+   "esp:8",
+   "blue",
+   []
+  ],
+  [
+   "rtc:SCL",
+   "esp:9",
+   "green",
+   []
+  ],
+  [
+   "rtc:SQW",
+   "esp:17",
+   "gray",
+   []
+  ],
+  [
+   "rtc:5V",
+   "esp:3V3.1",
+   "red",
+   []
+  ],
+  [
+   "rtc:GND",
+   "esp:GND.1",
+   "black",
+   []
+  ],
+  [
+   "flow:1.l",
+   "esp:12",
+   "yellow",
+   []
+  ],
+  [
+   "flow:2.l",
+   "esp:GND.1",
+   "black",
+   []
+  ],
+  [
+   "swFull:2",
+   "esp:6",
+   "green",
+   []
+  ],
+  [
+   "swFull:1",
+   "esp:GND.1",
+   "black",
+   []
+  ],
+  [
+   "swLow:2",
+   "esp:7",
+   "green",
+   []
+  ],
+  [
+   "swLow:1",
+   "esp:GND.1",
+   "black",
+   []
+  ]
+ ],
+ "dependencies": {}
+}

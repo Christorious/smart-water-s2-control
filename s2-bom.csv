@@ -1,0 +1,64 @@
+Comment,Designator,Footprint,LCSC Part #,Quantity,MPN,LCSC source,DNP,Notes
+CR2032 holder,BT2,BatteryHolder_Keystone_3034_1x20mm,C70377,1,CR2032-BS-6-1,JLCPCB search 2026-11-10,,
+5V active buzzer,BZ1,Buzzer_12x9.5RM7.6,C96093,1,TMB12A05,JLCPCB search 2026-11-10,,
+100nF,"C1,C2,C5,C6,C17,C18,C19,C20",C_0603_1608Metric,C14663,8,CC0603KRX7R9BB104,compressor BOM,,
+10uF,"C3,C15,C21,C22",C_0805_2012Metric,C15850,4,CL21A106KAYNNNE,"JLC basic part, check stock",,
+1uF,"C4,C11,C12",C_0603_1608Metric,C15849,3,CL10A105KB8NNNC,compressor BOM,,
+2.2uF 100V,"C7,C8",C_1210_3225Metric,C153036,2,FS32X225K101EGG,compressor BOM,,
+47uF 16V,"C9,C10",C_1210_3225Metric,C77101,2,GRM32ER61C476KE15L,compressor BOM,,
+22uF 10V,C13,C_0805_2012Metric,C7419435,1,FCC0805X226M250FT,JLCPCB search 2026-11-10,,bulk for WiFi TX bursts
+12nF C0G,C14,C_0805_2012Metric,C97906,1,GRM2195C1H123JA01D,compressor BOM,,
+10nF,C16,C_0603_1608Metric,C5137477,1,FCC0603B103K500CT,JLCPCB search 2026-11-10,,
+SS310,D1,D_SMA,C7420364,1,SS310,compressor BOM,,
+BAT54WS,"D2,D3",D_SOD-323,C7502694,2,BAT54WS,JLCPCB search 2026-11-10,,ICD D2 clamp high; ICD D3 clamp low
+SS54,D4,D_SMA,C22452,1,SS54,JLCPCB search 2026-11-10,,"panel reverse-polarity block; not in docs, added"
+BZT52C12,D5,D_SOD-123,C19077410,1,BZT52C12,compressor BOM,,
+SS14,"D6,D8",D_SMA,C2480,2,SS14,"JLC basic part, check stock",,K1 coil flyback; missing from ICD; lets USB power the board for flashing; blocks back-feed into the host
+1N4148W,D7,D_SOD-123,C81598,1,1N4148W,"JLC basic part, check stock",,
+LED green,D9,LED_0603_1608Metric,C12624,1,KT-0603G,JLCPCB search 2026-11-10,,
+LED red,D10,LED_0603_1608Metric,C2286,1,KT-0603R,JLCPCB search 2026-11-10,,
+LED amber PUMP,D11,LED_0603_1608Metric,C2287,1,KT-0603Y,JLCPCB search 2026-11-10,,lit while coil drive is on
+2A 60V PTC,F1,Fuse_2920_7451Metric,C49326266,1,2920L200/60GR,compressor BOM,,
+5A fast,F2,Fuseholder_Blade_Mini_Keystone_3568,,1,Keystone 3568 + 5A mini blade,to look up,,06/07: F2 5 A solar input
+SOLAR_IN 20W,J1,"TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal",C474952,1,KF128-5.08-2P-AA,JLCPCB search 2026-11-10,,panel +/-; to look up LCSC
+TO_CN3791_PV_IN,J2,"TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal",C474952,1,KF128-5.08-2P-AA,JLCPCB search 2026-11-10,,protected panel feed to off-board CN3791 module; module BAT out wires straight to the battery
+BATTERY 12.8V LiFePO4,J3,"TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal",C474952,1,KF128-5.08-2P-AA,JLCPCB search 2026-11-10,,
+USB-C 16P,J4,USB_C_Receptacle_HRO_TYPE-C-31-M-12,C165948,1,TYPE-C-31-M-12,"JLC basic part, check stock",,
+PILOT_RELAY_K1_COIL 12V,J5,"TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal",C474952,1,KF128-5.08-2P-AA,JLCPCB search 2026-11-10,,ONLY low-voltage leaves the board here; K1 contacts/K2 coil live in the mains bay
+CT_IN 3.5mm,J6,Jack_3.5mm_PJ320A_Horizontal,C18185602,1,PJ-320A-4P DIP,JLCPCB search 2026-11-10,,SCT013 plug; tip/sleeve
+ULTRASONIC JSN-SR04T,J7,JST_XH_B4B-XH-A_1x04_P2.50mm_Vertical,C144395,1,B4B-XH-A,to verify,,
+DS18B20,J8,JST_XH_B3B-XH-A_1x03_P2.50mm_Vertical,C144394,1,B3B-XH-A,to verify,,
+FLOW YF-S201,J9,JST_XH_B3B-XH-A_1x03_P2.50mm_Vertical,C144394,1,B3B-XH-A,to verify,,
+FLOATS FS1/FS2,J10,"TerminalBlock_Phoenix_MKDS-1,5-4-5.08_1x04_P5.08mm_Horizontal",,1,KF128-5.08-4P,to look up,,
+OLED SSD1306 0x3C,J11,PinSocket_1x04_P2.54mm_Vertical,C2718488,1,2.54-1*4P female,JLCPCB search 2026-11-10,,
+UART0 debug,J12,PinHeader_1x04_P2.54mm_Vertical,C2337,1,1x4 2.54 header,to verify,,"optional, DNP-able"
+8.2uH 6.1A,L1,L_Bourns_SRP5050FA,C49261271,1,APS0550M8R2F,compressor BOM,,
+10uH 4A,L2,L_7.3x7.3_H4.5,C5189958,1,CYA0630-10UH,compressor BOM,,input filter
+MMBT2222A,"Q1,Q2",SOT-23,C8512,2,MMBT2222A,JLCPCB search 2026-11-10,,600 mA NPN; Ib ~2.5 mA -> forced beta 16 at 40 mA coil
+DMP10H400SE-13,Q3,SOT-223-3_TabPin2,C156277,1,DMP10H400SE-13,compressor BOM,,"P-FET reverse-polarity, replaces series diode"
+2N7002,"Q4,Q5",SOT-23,C8545,2,2N7002,"JLC basic part, check stock",,
+AO3401A,"Q6,Q7",SOT-23,C15127,2,AO3401A,"JLC basic part, check stock",,3V3 -> 3V3_SW; 5V -> 5V_SW
+100k,"R1,R7,R17,R18,R28,R29,R30,R32,R33,R34",R_0603_1608Metric,C25803,10,0603WAF1003T5E,compressor BOM,,"Vout=0.75*(1+100/17.8)=4.96 V; holds Q1 off and the watchdog disabled while IO11 floats (reset, boot, brown-out); always-on pull-up so the alarm can wake the MCU; external pull-up for long cable; 33 uA while float closed; rails off during reset/sleep"
+17.8k,R2,R_0603_1608Metric,C403030,1,ERJ3EKF1782V,compressor BOM,,
+49.9k,R3,R_0603_1608Metric,C23184,1,0603WAF4992T5E,compressor BOM,,
+4.7k,"R4,R10,R26,R27,R38",R_0603_1608Metric,C23162,5,0603WAF4701T5E,"JLC basic part, check stock",,ICD: 10k to 3V3. Moved to 5V + divider: sensor output can be 5 V; missing from ICD
+10k,"R5,R11,R12,R31,R36",R_0603_1608Metric,C25804,5,0603WAF1002T5E,compressor BOM,,
+20k,"R6,R37",R_0603_1608Metric,C4184,2,0603WAF2002T5E,compressor BOM,,high = 2.88 V (open collector) / 3.33 V (push-pull)
+1k,"R8,R13,R16",R_0603_1608Metric,C21190,3,0603WAF1001T5E,"JLC basic part, check stock",,
+220R,"R14,R15",R_0603_1608Metric,C22962,2,0603WAF2200T5E,JLCPCB search 2026-11-10,,
+22k,"R19,R20",R_0603_1608Metric,C31850,2,0603WAF2202T5E,JLCPCB search 2026-11-10,,"bias = 1.65 V, only powered while awake"
+33R DNP,R21,R_0603_1608Metric,C23140,0,0603WAF330JT5E,JLCPCB search 2026-11-10,yes,burden: fit only if a current-output SCT013-000 is used; SCT013-030 has an internal burden
+1M 1%,R22,R_0603_1608Metric,C22935,1,0603WAF1004T5E,JLCPCB search 2026-11-10,,14.6 V -> 1.90 V
+150k 1%,R23,R_0603_1608Metric,C22807,1,0603WAF1503T5E,JLCPCB search 2026-11-10,,
+5.1k,"R24,R25",R_0603_1608Metric,C23186,2,0603WAF5101T5E,"JLC basic part, check stock",,
+RESET,SW1,SW_SPST_TS-1088,C720477,1,TS-1088-AR02016,compressor BOM,,
+BOOT,SW2,SW_SPST_TS-1088,C720477,1,TS-1088-AR02016,compressor BOM,,
+BTN_MODE,SW3,SW_SPST_TS-1088,C720477,1,TS-1088-AR02016,compressor BOM,,
+BTN_CAL,SW4,SW_SPST_TS-1088,C720477,1,TS-1088-AR02016,compressor BOM,,
+SMBJ24A,TVS1,D_SMB,C908801,1,SMBJ24A,JLCPCB search 2026-11-10,,docs say SMBJ16A; changed because 20 W panel Voc ~21-22 V exceeds SMBJ16A breakdown (17.8 V)
+ESP32-S3-WROOM-1-N16R8,U1,ESP32-S3-WROOM-1,C2913202,1,ESP32-S3-WROOM-1-N16R8,,,"IO35-37 taken by octal PSRAM, left NC"
+LMR16030SDDAR,U2,SOIC-8-1EP_3.9x4.9mm_P1.27mm_EP2.29x3mm,C136648,1,LMR16030SDDAR,compressor BOM,,replaces MP1584 in ICD; Iq ~40 uA
+AP2112K-3.3TRG1,U3,SOT-23-5,C51118,1,AP2112K-3.3TRG1,compressor BOM,,Iq 55 uA vs ~5 mA for AMS1117
+DS3231SN,U8,SOIC-16W_7.5x10.3mm_P1.27mm,C9866,1,DS3231SN#T&R,JLCPCB search 2026-11-10,,pins 5-12 to GND per datasheet; set BBSQW so alarms run on the coin cell while 3V3_SW is off
+TPS3431SQDRBRQ1,U9,Texas_DRB0008A,C2878091,1,TPS3431SQDRBRQ1,compressor BOM,,"EN tied to PUMP_CTRL: armed only while the pump is commanded on, so deep sleep is unaffected"
+USBLC6-2SC6,U10,SOT-23-6,C7519,1,USBLC6-2SC6,"JLC basic part, check stock",,

@@ -1,0 +1,14 @@
+Ref,Item,Connects at,Notes
+BT1,LiFePO4 12.8 V 10 Ah battery with BMS,J3,06 6.4
+PV1,20 W 12 V mono panel,J1,05 5.2
+U4,CN3791 MPPT charger module set for 4S LiFePO4 (14.6 V),"J2 in, battery direct",06 6.5; confirm module CV setpoint
+K1,"Pilot relay, 12 VDC coil, DIN-rail, contact rated for K2 coil (230 VAC)",J5,mains bay per 07 7.1; decided 2026-11-10
+K2,"25 A contactor, 230 VAC coil",via K1,"mains bay; RC snubber 0.1 uF X2 + 100R 5 W, MOV 275 V, F3"
+T1,"SCT013-030 (1 V RMS @ 30 A, internal burden)",J6,"3 HP pump, decided 2026-11-10; I_rms = 30 x V_rms at IO4"
+U5,JSN-SR04T ultrasonic probe,J7,in 3/4 in PVC stilling well
+U6,DS18B20 waterproof probe,J8,
+FL1,YF-S201 flow sensor,J9,check output stage (open collector vs 5 V)
+FS1,"Float switch, tank full",J10.1-2,GND-active
+FS2,"Float switch, source low",J10.3-4,GND-active
+U7,"SSD1306 0.96 in I2C OLED module, 3.3 V",J11,address 0x3C
+ANT,"none needed: WROOM-1 has a PCB antenna; keep it at the board edge, no copper under it",,
